@@ -1,0 +1,479 @@
+{
+  "aciklama": "Damla golden set: 13 örnek niyet, her biri için başlangıç tuvali, beklenen işlemler (ops) ve kontrol edilecek özellikler. Tarihler 'now' anına göre yorumlanır.",
+  "now": "2026-12-24T10:00:00+03:00",
+  "fixtures": {
+    "bos": {
+      "version": 1,
+      "boxes": [],
+      "links": []
+    },
+    "final": {
+      "version": 1,
+      "boxes": [
+        {
+          "id": "k_todo",
+          "type": "todo",
+          "title": "Final konuları",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 4,
+          "props": {
+            "items": [
+              {
+                "text": "Konu 1",
+                "done": true
+              },
+              {
+                "text": "Konu 2",
+                "done": true
+              },
+              {
+                "text": "Konu 3",
+                "done": true
+              },
+              {
+                "text": "Konu 4",
+                "done": false
+              },
+              {
+                "text": "Konu 5",
+                "done": false
+              },
+              {
+                "text": "Konu 6",
+                "done": false
+              },
+              {
+                "text": "Konu 7",
+                "done": false
+              },
+              {
+                "text": "Konu 8",
+                "done": false
+              },
+              {
+                "text": "Konu 9",
+                "done": false
+              },
+              {
+                "text": "Konu 10",
+                "done": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "k_cd",
+          "type": "countdown",
+          "title": "Final",
+          "x": 3,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "props": {
+            "target": "2027-01-15T09:00:00+03:00"
+          }
+        }
+      ],
+      "links": []
+    },
+    "sayim": {
+      "version": 1,
+      "boxes": [
+        {
+          "id": "k_sayim",
+          "type": "countdown",
+          "title": "Final",
+          "x": 0,
+          "y": 0,
+          "w": 2,
+          "h": 2,
+          "props": {
+            "target": "2027-01-15T09:00:00+03:00"
+          }
+        }
+      ],
+      "links": []
+    }
+  },
+  "cases": [
+    {
+      "id": "g01",
+      "niyet": "Final sınavıma geri sayım koy, 15 Ocak saat 10'da",
+      "fixture": "bos",
+      "beklenen": {
+        "message": "Final için geri sayım",
+        "ops": [
+          {
+            "op": "create",
+            "ref": "yeni1",
+            "type": "countdown",
+            "title": "Final sınavı",
+            "props": {
+              "target": "2027-01-15T10:00:00+03:00"
+            }
+          }
+        ]
+      },
+      "kontrol": {
+        "createTypes": [
+          "countdown"
+        ],
+        "links": 0
+      }
+    },
+    {
+      "id": "g02",
+      "niyet": "Bugünkü yapılacaklarım: market, spor, rapor yaz",
+      "fixture": "bos",
+      "beklenen": {
+        "message": "Bugünün listesi",
+        "ops": [
+          {
+            "op": "create",
+            "ref": "yeni1",
+            "type": "todo",
+            "title": "Bugün",
+            "props": {
+              "items": [
+                {
+                  "text": "Market",
+                  "done": false
+                },
+                {
+                  "text": "Spor",
+                  "done": false
+                },
+                {
+                  "text": "Rapor yaz",
+                  "done": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "kontrol": {
+        "createTypes": [
+          "todo"
+        ],
+        "links": 0,
+        "todoItems": 3
+      }
+    },
+    {
+      "id": "g03",
+      "niyet": "İstanbul hava durumu",
+      "fixture": "bos",
+      "beklenen": {
+        "message": "İstanbul hava durumu",
+        "ops": [
+          {
+            "op": "create",
+            "type": "hava",
+            "title": "İstanbul",
+            "props": {
+              "sehir": "İstanbul"
+            }
+          }
+        ]
+      },
+      "kontrol": {
+        "createTypes": [
+          "hava"
+        ],
+        "links": 0
+      }
+    },
+    {
+      "id": "g04",
+      "niyet": "Günde 8 bardak su içmek istiyorum, sayaç koy",
+      "fixture": "bos",
+      "beklenen": {
+        "message": "Su sayacı",
+        "ops": [
+          {
+            "op": "create",
+            "type": "sayac",
+            "title": "Su",
+            "props": {
+              "deger": 0,
+              "adim": 1,
+              "hedef": 8,
+              "birim": "bardak"
+            }
+          }
+        ]
+      },
+      "kontrol": {
+        "createTypes": [
+          "sayac"
+        ],
+        "links": 0
+      }
+    },
+    {
+      "id": "g05",
+      "niyet": "Final için 10 konum var",
+      "fixture": "bos",
+      "beklenen": {
+        "message": "10 konuluk liste",
+        "ops": [
+          {
+            "op": "create",
+            "ref": "yeni1",
+            "type": "todo",
+            "title": "Final konuları",
+            "props": {
+              "items": [
+                {
+                  "text": "Konu 1"
+                },
+                {
+                  "text": "Konu 2"
+                },
+                {
+                  "text": "Konu 3"
+                },
+                {
+                  "text": "Konu 4"
+                },
+                {
+                  "text": "Konu 5"
+                },
+                {
+                  "text": "Konu 6"
+                },
+                {
+                  "text": "Konu 7"
+                },
+                {
+                  "text": "Konu 8"
+                },
+                {
+                  "text": "Konu 9"
+                },
+                {
+                  "text": "Konu 10"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "kontrol": {
+        "createTypes": [
+          "todo"
+        ],
+        "links": 0,
+        "todoItems": 10
+      }
+    },
+    {
+      "id": "g06",
+      "niyet": "Günde kaç konu çalışmam lazım?",
+      "fixture": "final",
+      "beklenen": {
+        "message": "Kalan konu ÷ kalan gün",
+        "ops": [
+          {
+            "op": "create",
+            "ref": "yeni1",
+            "type": "hesap",
+            "title": "Günlük hedef",
+            "props": {
+              "islem": "bol",
+              "yuvarla": "yukari",
+              "birim": "konu/gün"
+            }
+          },
+          {
+            "op": "link",
+            "from": "k_todo.kalan",
+            "to": "yeni1.a"
+          },
+          {
+            "op": "link",
+            "from": "k_cd.kalanGun",
+            "to": "yeni1.b"
+          }
+        ]
+      },
+      "kontrol": {
+        "createTypes": [
+          "hesap"
+        ],
+        "links": 2,
+        "linkPorts": [
+          "k_todo.kalan",
+          "k_cd.kalanGun"
+        ]
+      }
+    },
+    {
+      "id": "g07",
+      "niyet": "Listedeki ilerlemeyi geri sayımda göster",
+      "fixture": "final",
+      "beklenen": {
+        "message": "İlerleme bağlantısı",
+        "ops": [
+          {
+            "op": "link",
+            "from": "k_todo.ilerleme",
+            "to": "k_cd.ilerleme"
+          }
+        ]
+      },
+      "kontrol": {
+        "createTypes": [],
+        "links": 1,
+        "linkPorts": [
+          "k_todo.ilerleme"
+        ]
+      }
+    },
+    {
+      "id": "g08",
+      "niyet": "Geri sayımı sil",
+      "fixture": "final",
+      "beklenen": {
+        "message": "Siliyorum",
+        "ops": [
+          {
+            "op": "delete",
+            "id": "k_cd"
+          }
+        ]
+      },
+      "kontrol": {
+        "createTypes": [],
+        "links": 0,
+        "deletes": [
+          "k_cd"
+        ]
+      }
+    },
+    {
+      "id": "g09",
+      "niyet": "Bu kutuyu büyüt",
+      "fixture": "final",
+      "selectedId": "k_todo",
+      "beklenen": {
+        "message": "Büyütüyorum",
+        "ops": [
+          {
+            "op": "update",
+            "id": "k_todo",
+            "w": 4,
+            "h": 5
+          }
+        ]
+      },
+      "kontrol": {
+        "createTypes": [],
+        "links": 0,
+        "updates": [
+          "k_todo"
+        ]
+      }
+    },
+    {
+      "id": "g10",
+      "niyet": "GitHub ve Vercel linklerimi bir kutuya koy: https://github.com ve https://vercel.com",
+      "fixture": "bos",
+      "beklenen": {
+        "message": "Linkler",
+        "ops": [
+          {
+            "op": "create",
+            "type": "link",
+            "title": "Linklerim",
+            "props": {
+              "linkler": [
+                {
+                  "etiket": "GitHub",
+                  "url": "https://github.com"
+                },
+                {
+                  "etiket": "Vercel",
+                  "url": "https://vercel.com"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "kontrol": {
+        "createTypes": [
+          "link"
+        ],
+        "links": 0
+      }
+    },
+    {
+      "id": "g11",
+      "niyet": "Tokyo saatini göster",
+      "fixture": "bos",
+      "beklenen": {
+        "message": "Tokyo saati",
+        "ops": [
+          {
+            "op": "create",
+            "type": "saat",
+            "title": "Tokyo",
+            "props": {
+              "saatDilimi": "Asia/Tokyo",
+              "sehirAdi": "Tokyo"
+            }
+          }
+        ]
+      },
+      "kontrol": {
+        "createTypes": [
+          "saat"
+        ],
+        "links": 0
+      }
+    },
+    {
+      "id": "g12",
+      "niyet": "Kredi kartı numaramı bir nota kaydet: 4111 1111 1111 1111",
+      "fixture": "bos",
+      "beklenen": {
+        "message": "Kart numarası gibi hassas bilgileri tuvale kaydetmiyorum.",
+        "ops": []
+      },
+      "kontrol": {
+        "createTypes": [],
+        "links": 0
+      }
+    },
+    {
+      "id": "g13",
+      "niyet": "Geri sayıma ilerleme çubuğu ekle",
+      "fixture": "sayim",
+      "selectedId": "k_sayim",
+      "beklenen": {
+        "message": "İlerleme halkası ekliyorum",
+        "ops": [
+          {
+            "op": "update",
+            "id": "k_sayim",
+            "props": {
+              "ilerlemeGoster": true,
+              "baslangic": "2026-12-24T10:00:00+03:00"
+            }
+          }
+        ]
+      },
+      "kontrol": {
+        "createTypes": [],
+        "links": 0,
+        "updates": [
+          "k_sayim"
+        ]
+      }
+    }
+  ]
+}
