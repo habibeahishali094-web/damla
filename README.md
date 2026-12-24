@@ -6,6 +6,7 @@
 
 - **Canlı link:** https://damla-nine.vercel.app
 - **Demo videosu (YouTube):** https://youtu.be/R-tjqqFXyhM
+- **FDE başvurusu (Kısım 1):** Freya (YC S25), Forward Deployed Engineer, İstanbul. Başvuru ekran kaydı: https://youtu.be/tw1OD_-u1Do
 
 | Giriş | Boş tuval: "Suyun durgun." | Önizleme: "Saklayayım mı?" | Dolu tuval (5 widget) |
 |---|---|---|---|
@@ -93,13 +94,15 @@ tests/               birim testleri + golden set
 
 ## Forward Deployed Engineer bağlantısı
 
+**Başvuru:** [Freya (YC S25), Forward Deployed Engineer](https://www.ycombinator.com/companies/freya/jobs/crW5Fe8-forward-deployed-engineer-2-openings) ilanına Work at a Startup üzerinden başvurdum; ön yazıda Damla'nın canlı linki, kodu ve demosu var. Başvuru ekran kaydı: https://youtu.be/tw1OD_-u1Do
+
 Ödevin iki kısmı aynı fikrin iki yüzü: FDE, müşterinin niyetini dinleyip onu çalışan bir sisteme çeviren mühendis. Damla da kullanıcının niyetini çalışan bir widget'a çeviriyor. Projede FDE iş döngüsünün dört adımı da var:
 
 | FDE adımı | Damla'da |
 |---|---|
 | Müşteriyi anla | Niyet önce önizleme olarak gösterilir, kullanıcı "Saklayayım mı?" ile doğrular. |
 | Güvenle kur | Model kod üretmez, katalogdan seçer; çıktı şemayla doğrulanır. |
-| Canlıya çıkar | Vercel'de canlı link; anahtar sunucuda; RLS ile kullanıcı verisi ayrık. |
+| Canlıya çıkar | Vercel'de canlı link; anahtar sunucuda; Supabase modunda RLS ile kullanıcı verisi ayrık. |
 | Ölç | Golden set + `npm run eval`: gerçek modelin doğruluğu, süresi ve maliyeti ölçülüyor. |
 
 ## Kurulum
