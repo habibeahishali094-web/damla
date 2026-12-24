@@ -5,7 +5,7 @@
 > **Tuval, durgun bir su yüzeyi; her niyet ona düşen bir damla.** Niyetini yazıyor ya da söylüyorsun; bir damla suya düşüyor, halkalar açılıyor ve widget halkaların ortasından önizleme olarak yükseliyor. "Evet" dersen yerine oturuyor, "Hayır" dersen suya geri karışıyor. Durgun su zamanla sana özel bir sayfaya dönüşüyor.
 
 - **Canlı link:** https://damla-nine.vercel.app
-- **Demo videosu (YouTube):** `https://youtu.be/...` ← yükledikten sonra güncelle
+- **Demo videosu (YouTube):** https://youtu.be/R-tjqqFXyhM
 
 | Giriş | Boş tuval: "Suyun durgun." | Önizleme: "Saklayayım mı?" | Dolu tuval (5 widget) |
 |---|---|---|---|
